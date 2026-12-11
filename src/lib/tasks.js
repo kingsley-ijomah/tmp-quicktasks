@@ -8,6 +8,10 @@ export function toggleTask(tasks, id) {
   return tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
 }
 
+export function removeTask(tasks, id) {
+  return tasks.filter((t) => t.id !== id);
+}
+
 export function removeTaskAt(tasks, index) {
   return tasks.filter((_, i) => i !== index);
 }
