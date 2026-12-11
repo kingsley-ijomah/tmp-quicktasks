@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import { addTask, toggleTask, removeTaskAt, filterTasks, countRemaining } from './lib/tasks.js';
+
+const FILTERS = ['all', 'active', 'completed'];
+
+export default function App() {
+  const [tasks, setTasks] = useState([]);
+  const [text, setText] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const visible = filterTasks(tasks, filter);
+  const remaining = countRemaining(tasks);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setTasks(addTask(tasks, text));
+    setText('');
+  }
+
+  return (
+    <main className="app">
+      <h1>QuickTasks</h1>
+
+      <form onSubmit={handleSubmit} className="add-form">
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="What needs doing?"
+          aria-label="New task"
+        />
+        <button type="submit">Add</button>
+      </form>
+
+      <div className="filters">
+        {FILTERS.map((f) => (
+          <button
+            key={f}
+            className={f === filter ? 'active' : ''}
+            onClick={() => setFilter(f)}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      <ul className="task-list">
+        {visible.map((task, index) => (
+          <li key={task.id} className={task.done ? 'done' : ''}>
+            <label>
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => setTasks(toggleTask(tasks, task.id))}
+              />
+              <span>{task.text}</span>
+            </label>
+            <button
+              className="delete"
+              aria-label={`Delete ${task.text}`}
+              onClick={() => setTasks(removeTaskAt(tasks, index))}
+            >
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {visible.length === 0 && <p className="empty">Nothing here yet.</p>}
+
+      <footer>{remaining} {remaining === 1 ? 'task' : 'tasks'} left</footer>
+    </main>
+  );
+}

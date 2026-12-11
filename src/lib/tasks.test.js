@@ -1,0 +1,24 @@
+import { describe, it, expect } from 'vitest';
+import { addTask, toggleTask, filterTasks } from './tasks.js';
+
+describe('tasks', () => {
+  it('adds a task to the end of the list', () => {
+    const tasks = addTask([], 'Buy milk');
+    expect(tasks).toHaveLength(1);
+    expect(tasks[0]).toMatchObject({ text: 'Buy milk', done: false });
+  });
+
+  it('toggles a task by id', () => {
+    const [task] = addTask([], 'Walk dog');
+    const [toggled] = toggleTask([task], task.id);
+    expect(toggled.done).toBe(true);
+  });
+
+  it('filters active and completed tasks', () => {
+    let tasks = addTask(addTask([], 'A'), 'B');
+    tasks = toggleTask(tasks, tasks[0].id);
+    expect(filterTasks(tasks, 'active').map((t) => t.text)).toEqual(['B']);
+    expect(filterTasks(tasks, 'completed').map((t) => t.text)).toEqual(['A']);
+    expect(filterTasks(tasks, 'all')).toHaveLength(2);
+  });
+});
