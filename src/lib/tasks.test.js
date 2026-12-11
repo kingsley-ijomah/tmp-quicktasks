@@ -8,6 +8,17 @@ describe('tasks', () => {
     expect(tasks[0]).toMatchObject({ text: 'Buy milk', done: false });
   });
 
+  it('ignores empty or whitespace-only text', () => {
+    const tasks = addTask([], 'Buy milk');
+    expect(addTask(tasks, '')).toEqual(tasks);
+    expect(addTask(tasks, '   ')).toEqual(tasks);
+  });
+
+  it('trims leading and trailing spaces from task text', () => {
+    const [task] = addTask([], '  Buy milk  ');
+    expect(task.text).toBe('Buy milk');
+  });
+
   it('toggles a task by id', () => {
     const [task] = addTask([], 'Walk dog');
     const [toggled] = toggleTask([task], task.id);

@@ -1,5 +1,7 @@
 export function addTask(tasks, text) {
-  return [...tasks, { id: crypto.randomUUID(), text, done: false }];
+  const trimmed = text.trim();
+  if (!trimmed) return tasks;
+  return [...tasks, { id: crypto.randomUUID(), text: trimmed, done: false }];
 }
 
 export function toggleTask(tasks, id) {
