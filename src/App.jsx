@@ -1,12 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { addTask, toggleTask, removeTaskAt, filterTasks, countRemaining } from './lib/tasks.js';
+import { browserStorage, loadTasks, saveTasks } from './lib/storage.js';
 
 const FILTERS = ['all', 'active', 'completed'];
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => loadTasks(browserStorage()));
   const [text, setText] = useState('');
   const [filter, setFilter] = useState('all');
+
+  useEffect(() => {
+    saveTasks(browserStorage(), tasks);
+  }, [tasks]);
 
   const visible = filterTasks(tasks, filter);
   const remaining = countRemaining(tasks);
