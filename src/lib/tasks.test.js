@@ -12,6 +12,7 @@ describe('tasks', () => {
     const tasks = addTask([], 'Buy milk');
     expect(addTask(tasks, '')).toEqual(tasks);
     expect(addTask(tasks, '   ')).toEqual(tasks);
+    expect(addTask(tasks, '\t\n ')).toEqual(tasks);
   });
 
   it('trims leading and trailing spaces from task text', () => {
