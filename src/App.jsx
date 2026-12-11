@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { addTask, toggleTask, removeTaskAt, filterTasks, countRemaining } from './lib/tasks.js';
+import { addTask, toggleTask, removeTask, filterTasks, countRemaining } from './lib/tasks.js';
 import { browserStorage, loadTasks, saveTasks } from './lib/storage.js';
 
 const FILTERS = ['all', 'active', 'completed'];
@@ -49,7 +49,7 @@ export default function App() {
       </div>
 
       <ul className="task-list">
-        {visible.map((task, index) => (
+        {visible.map((task) => (
           <li key={task.id} className={task.done ? 'done' : ''}>
             <label>
               <input
@@ -62,7 +62,7 @@ export default function App() {
             <button
               className="delete"
               aria-label={`Delete ${task.text}`}
-              onClick={() => setTasks(removeTaskAt(tasks, index))}
+              onClick={() => setTasks(removeTask(tasks, task.id))}
             >
               ×
             </button>

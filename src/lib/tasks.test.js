@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addTask, toggleTask, filterTasks, countRemaining } from './tasks.js';
+import { addTask, toggleTask, removeTask, filterTasks, countRemaining } from './tasks.js';
 
 describe('tasks', () => {
   it('adds a task to the end of the list', () => {
@@ -46,5 +46,21 @@ describe('tasks', () => {
     let tasks = addTask(addTask([], 'A'), 'B');
     tasks = toggleTask(toggleTask(tasks, tasks[0].id), tasks[1].id);
     expect(countRemaining(tasks)).toBe(0);
+  });
+
+  it('removes the clicked task by id while a filter is active', () => {
+    let tasks = addTask(addTask(addTask([], 'A'), 'B'), 'C');
+    tasks = toggleTask(tasks, tasks[1].id);
+    const [b] = filterTasks(tasks, 'completed');
+    expect(b.text).toBe('B');
+
+    const result = removeTask(tasks, b.id);
+
+    expect(result.map((t) => t.text)).toEqual(['A', 'C']);
+  });
+
+  it('leaves the list unchanged when removing an unknown id', () => {
+    const tasks = addTask(addTask([], 'A'), 'B');
+    expect(removeTask(tasks, 'missing')).toEqual(tasks);
   });
 });
