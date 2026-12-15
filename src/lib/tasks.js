@@ -21,3 +21,7 @@ export function filterTasks(tasks, filter) {
 export function countRemaining(tasks) {
   return tasks.filter((t) => !t.done).length;
 }
+
+export function clearCompleted(tasks) {
+  return tasks.filter((t) => !t.done);
+}
