@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { addTask, toggleTask, removeTaskAt, filterTasks, countRemaining } from './lib/tasks.js';
+import {
+  addTask,
+  toggleTask,
+  removeTaskAt,
+  filterTasks,
+  countRemaining,
+  clearCompleted,
+} from './lib/tasks.js';
 import { browserStorage, loadTasks, saveTasks } from './lib/storage.js';
 
 const FILTERS = ['all', 'active', 'completed'];
@@ -15,6 +22,7 @@ export default function App() {
 
   const visible = filterTasks(tasks, filter);
   const remaining = countRemaining(tasks);
+  const hasCompleted = remaining < tasks.length;
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -72,7 +80,16 @@ export default function App() {
 
       {visible.length === 0 && <p className="empty">Nothing here yet.</p>}
 
-      <footer>{remaining} {remaining === 1 ? 'task' : 'tasks'} left</footer>
+      <footer>
+        <span>
+          {remaining} {remaining === 1 ? 'task' : 'tasks'} left
+        </span>
+        {hasCompleted && (
+          <button className="clear-completed" onClick={() => setTasks(clearCompleted(tasks))}>
+            Clear completed
+          </button>
+        )}
+      </footer>
     </main>
   );
 }

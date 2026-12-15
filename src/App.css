@@ -14,4 +14,5 @@ button { padding: 8px 14px; border: 1px solid #ccc; border-radius: 6px; backgrou
 .task-list label { display: flex; gap: 10px; align-items: center; }
 .delete { border: none; font-size: 1.2rem; color: #c00; }
 .empty { color: #888; text-align: center; }
-footer { margin-top: 16px; color: #666; font-size: .9rem; }
+footer { margin-top: 16px; color: #666; font-size: .9rem; display: flex; justify-content: space-between; align-items: center; }
+.clear-completed { font-size: .9rem; }

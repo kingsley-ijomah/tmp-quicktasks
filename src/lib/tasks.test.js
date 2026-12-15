@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addTask, toggleTask, filterTasks, countRemaining } from './tasks.js';
+import { addTask, toggleTask, filterTasks, countRemaining, clearCompleted } from './tasks.js';
 
 describe('tasks', () => {
   it('adds a task to the end of the list', () => {
@@ -46,5 +46,25 @@ describe('tasks', () => {
     let tasks = addTask(addTask([], 'A'), 'B');
     tasks = toggleTask(toggleTask(tasks, tasks[0].id), tasks[1].id);
     expect(countRemaining(tasks)).toBe(0);
+  });
+
+  it('clears completed tasks and keeps active ones in order', () => {
+    let tasks = addTask(addTask(addTask(addTask([], 'A'), 'B'), 'C'), 'D');
+    tasks = toggleTask(toggleTask(tasks, tasks[1].id), tasks[3].id);
+    const cleared = clearCompleted(tasks);
+    expect(cleared.map((t) => t.text)).toEqual(['A', 'C']);
+    expect(cleared.every((t) => !t.done)).toBe(true);
+  });
+
+  it('clears everything when all tasks are done', () => {
+    let tasks = addTask(addTask([], 'A'), 'B');
+    tasks = toggleTask(toggleTask(tasks, tasks[0].id), tasks[1].id);
+    expect(clearCompleted(tasks)).toEqual([]);
+  });
+
+  it('leaves the list unchanged when nothing is completed', () => {
+    const tasks = addTask(addTask([], 'A'), 'B');
+    expect(clearCompleted(tasks)).toEqual(tasks);
+    expect(clearCompleted([])).toEqual([]);
   });
 });
